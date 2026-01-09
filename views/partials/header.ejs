@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Blog - <%= title || 'Home' %>
+    </title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/star.ico">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        aurora: {
+                            dark: '#0f172a',
+                            green: '#4ade80',
+                            blue: '#60a5fa',
+                            purple: '#c084fc',
+                        }
+                    },
+                    animation: {
+                        'aurora-flow': 'aurora 20s infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%': { transform: 'translate(0%, 0%) rotate(0deg) scale(1)' },
+                            '50%': { transform: 'translate(10%, -5%) rotate(5deg) scale(1.1)' },
+                            '100%': { transform: 'translate(-5%, 10%) rotate(-5deg) scale(0.95)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+
+    </style>
+</head>
+
+<body class="text-slate-200 antialiased selection:bg-teal-500 selection:text-white">
+
+    <!-- Aurora Background -->
+    <div class="aurora-bg">
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <!-- Grain overlay for texture -->
+        <div class="absolute inset-0 opacity-[0.03]"
+            style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');">
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass shadow-lg border-b border-white/10">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/"
+                class="flex items-center gap-3 text-2xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-blue-500 hover:opacity-80 transition-opacity">
+                <!-- Logo with SVG -->
+                <div class="w-10 h-10">
+                    <object type="image/svg+xml" data="/star.svg" class="w-full h-full"></object>
+                </div>
+                <span>Aurora Blog</span>
+            </a>
+
+            <div class="flex space-x-8 text-sm font-medium">
+                <a href="/" class="hover:text-teal-400 transition-colors flex items-center gap-2">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    Home
+                </a>
+                <a href="/posts/new" class="hover:text-teal-400 transition-colors flex items-center gap-2">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    New Post
+                </a>
+            </div>
+        </div>
+    </nav>

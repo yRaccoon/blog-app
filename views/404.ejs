@@ -1,0 +1,29 @@
+<%- include('partials/header', { title: 'Page Not Found' }) %>
+
+    <section class="min-h-screen flex items-center justify-center px-6">
+        <div class="container mx-auto text-center max-w-2xl">
+            <!-- Animated 404 with Star -->
+            <div class="relative">
+                <div class="w-32 h-32 mx-auto mb-8">
+                    <object type="image/svg+xml" data="/star.svg" class="w-full h-full"></object>
+                </div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                    <h1 class="text-8xl font-bold text-slate-700">404</h1>
+                </div>
+            </div>
+            
+            <h2 class="text-3xl font-bold mb-4">Lost in the Aurora</h2>
+            <p class="text-slate-400 mb-8">
+                The page you're looking for has drifted into the digital ether.
+                But don't worry, there's plenty to explore back home!
+            </p>
+            
+            <a href="/" 
+               class="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-teal-500 to-blue-500 text-white font-bold rounded-full hover:opacity-90 transition-opacity">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                Return to Blog
+            </a>
+        </div>
+    </section>
+
+<%- include('partials/footer') %>
